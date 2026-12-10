@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReelKaro — AI product reels for Meesho sellers and online brands</title>
-<meta name="description" content="Send a product link or photos. Get a vertical product reel with script, Hinglish/Hindi/English voiceover, captions and cover. First reel free, then ₹50 a reel until 9 January 2027.">
+<meta name="description" content="Vertical product reels for Meesho sellers and online brands. Send a link or photos, approve the script, and order or ask questions on WhatsApp.">
 <meta property="og:title" content="ReelKaro — AI product reels for online sellers">
-<meta property="og:description" content="First reel free, then ₹50 a reel. Script approved by you before we produce it.">
+<meta property="og:description" content="Product reels with voiceover and captions. You approve the script first. Enquire on WhatsApp.">
 <meta property="og:image" content="https://reelkaro.github.io/v/saree.jpg">
 <meta property="og:url" content="https://reelkaro.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A one-page sales website for a studio that makes AI-generated product reels for Meesho sellers and online brands. Visitors filter and play demo reels, see a launch offer (free sample, then ₹50 a reel until 9 January 2027), read an FAQ, and use an order form or a WhatsApp button to order. Warm white and blush with deep wine sections and a coral call-to-action; like a modern creative agency landing page.">
+<meta name="claude:search" content="A one-page sales website for a studio that makes AI-generated product reels for Meesho sellers and online brands. Visitors filter and play concept demo reels, see the pricing, read an FAQ, and use an order form or a WhatsApp button to order. Warm white and blush with deep wine sections and a coral call-to-action; like a modern creative agency landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -79,12 +79,12 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 <p class="pill"><span>New</span><i id="heroOffer" style="font-style:normal">First reel free · then ₹50 a reel</i></p>
 <h1>Product reels for <em>Meesho sellers</em> and online brands.</h1>
 <p class="lead">Send a product link or clear photos. Get a vertical reel with a script, Hinglish, Hindi or English voiceover, captions and a cover. You approve the script before we produce it.</p>
-<div class="cta"><a class="btn pri" href="#order" data-plan="free">Get your first reel free</a><a class="btn ghost" href="#work">Watch sample reels</a></div>
+<div class="cta"><a class="btn pri" href="#order" data-plan="free">Get your first reel free</a><a class="btn ghost" href="#work">Watch concept demos</a></div>
 <ul class="trust"><li>No payment for first reel</li><li>No shoot, no product shipping</li><li>Script approved by you</li></ul>
-<div class="fan" aria-label="Sample reels">
-<div class="phone f2"><span class="tagc">Beauty</span><video src="v/lipstick.mp4" poster="v/lipstick.jpg" muted loop playsinline preload="none" data-hero></video></div>
-<div class="phone f3"><span class="tagc">Fashion</span><video src="v/saree.mp4" poster="v/saree.jpg" muted loop playsinline preload="none" data-hero></video></div>
-<div class="phone f4"><span class="tagc">Home</span><video src="v/lamp.mp4" poster="v/lamp.jpg" muted loop playsinline preload="none" data-hero></video></div>
+<div class="fan" aria-label="Concept demo reels">
+<div class="phone f2"><span class="tagc">Concept demo · Beauty</span><video src="v/lipstick.mp4" poster="v/lipstick.jpg" muted loop playsinline preload="none" data-hero></video></div>
+<div class="phone f3"><span class="tagc">Concept demo · Fashion</span><video src="v/saree.mp4" poster="v/saree.jpg" muted loop playsinline preload="none" data-hero></video></div>
+<div class="phone f4"><span class="tagc">Concept demo · Home</span><video src="v/lamp.mp4" poster="v/lamp.jpg" muted loop playsinline preload="none" data-hero></video></div>
 </div>
 </div></header>
 
@@ -106,15 +106,16 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 .reel strong{font-size:16px;font-weight:700;letter-spacing:-.02em}
 .reel span{color:var(--co);font-size:13px;font-weight:700;white-space:nowrap}
 .tiny{color:var(--mut);font-size:13px;margin-top:22px}
+.reel .tagc{top:34px;bottom:auto;left:12px;color:#22111a;font-size:11px;font-weight:700;white-space:nowrap}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.phone{border-radius:26px;padding:4px}.phone video{border-radius:22px}.reel strong{font-size:14px}.reel figcaption{flex-direction:column;gap:0}}
 </style>
 <section class="band" id="work"><div class="wrap">
-<div class="whead"><div><p class="kick">Sample reels</p><h2>Every category. Every product kept true.</h2></div></div>
+<div class="whead"><div><p class="kick">Concept demos</p><h2>See the reel style across categories.</h2></div></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
 <div class="grid" id="grid"></div>
 <div style="text-align:center;margin-top:30px"><button type="button" class="btn ghost" id="more" hidden></button></div>
 <p class="tiny" id="cnt" aria-live="polite"></p>
-<p class="tiny">Demo reels made for sample products. All scenes, people and voices are AI-generated. Tap a reel to play it with sound.</p>
+<p class="tiny" id="demoNote">These are concept demos made from written briefs for generic products. They are not client work and were not made from real product photos. All scenes, people and voices are AI-generated. Tap a reel to play it with sound.</p>
 </div></section>
 
 <style>
@@ -146,7 +147,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 <ol class="steps">
 <li><h3>Share the product</h3><p>A link from Meesho, Amazon, Flipkart or your store — or 2–4 clear photos.</p></li>
 <li><h3>Approve the script</h3><p>Hook, voiceover and captions written from your real product details. No made-up claims.</p></li>
-<li><h3>We produce</h3><p>AI scenes, voice, music and edit — every frame checked against your photos.</p></li>
+<li><h3>We produce</h3><p>AI scenes, voice, music and edit. On your order, each scene is checked against the product photos you send.</p></li>
 <li><h3>Post and sell</h3><p>Get the video, cover and caption on WhatsApp or Google Drive.</p></li>
 </ol>
 </div></section>
@@ -292,9 +293,9 @@ const drawGrid = () => {
 stop();
 const all = cur === "All" ? reels : reels.filter(r => r.c === cur);
 const list = all.slice(0, shown);
-$('more').hidden = all.length <= shown; $('more').textContent = 'Browse more reels (' + (all.length - shown) + ' left)';
-$('cnt').textContent = 'Showing ' + list.length + ' of ' + all.length + (cur === 'All' ? ' reels' : ' ' + cur.toLowerCase() + ' reels');
-grid.innerHTML = list.map((r,i) => `<figure class="reel" style="animation-delay:${i*40}ms"><div class="phone"><video src="v/${r.v}.mp4" poster="v/${r.v}.jpg" playsinline preload="none" data-t="${r.t}"></video><button class="pp" type="button" aria-label="Play ${r.t}"></button><button class="snd" type="button" aria-label="Sound on or off for ${r.t}">${spk(false)}</button></div><figcaption><strong>${r.t}</strong><span>${r.c}</span></figcaption></figure>`).join('');
+$('more').hidden = all.length <= shown; $('more').textContent = 'Browse more concept demos (' + (all.length - shown) + ' left)';
+$('cnt').textContent = 'Showing ' + list.length + ' of ' + all.length + (cur === 'All' ? ' concept demos' : ' ' + cur.toLowerCase() + ' concept demos');
+grid.innerHTML = list.map((r,i) => `<figure class="reel" style="animation-delay:${i*40}ms"><div class="phone"><span class="tagc">Concept demo</span><video src="v/${r.v}.mp4" poster="v/${r.v}.jpg" playsinline preload="none" data-t="${r.t}"></video><button class="pp" type="button" aria-label="Play ${r.t}"></button><button class="snd" type="button" aria-label="Sound on or off for ${r.t}">${spk(false)}</button></div><figcaption><strong>${r.t}</strong><span>${r.c}</span></figcaption></figure>`).join('');
 };
 chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.c; shown = 12; chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); drawGrid(); });
 $('more').addEventListener('click', () => { shown += 12; drawGrid(); });
@@ -315,7 +316,7 @@ const ic = d => `<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="14" f
 const feats = [
 [ic('<path d="M18 15l11 7-11 7z" fill="#c93a17"/>'),"Hook in the first second","Price-first or curiosity openings, then close-ups of the details buyers zoom into."],
 [ic('<path d="M14 19v6M18 15v14M22 12v20M26 16v12M30 19v6"/>'),"Natural voiceover","Hinglish, Hindi or English voice with word-for-word captions and music mixed under it."],
-[ic('<circle cx="22" cy="22" r="9"/><path d="M18 22l3 3 5-6"/>'),"Checked against your photos","We compare every scene with your product photos: colour, print or pattern, shape, buttons, stones and borders. If a detail is not clear in your photos, we ask for more before producing."],
+[ic('<circle cx="22" cy="22" r="9"/><path d="M18 22l3 3 5-6"/>'),"Photo check on your order","When you order, we compare each scene with the photos you send: colour, print or pattern, shape, buttons, stones and borders. If a detail is not clear, we ask for more photos first."],
 [ic('<rect x="16" y="11" width="12" height="22" rx="3"/><path d="M20 29h4"/>'),"Ready to post","1080×1920 MP4, 10–30 seconds, plus a cover image and a caption with hashtags."],
 [ic('<path d="M15 29l14-14M19 15h10v10"/>'),"One clear call to action","\"Link in bio\", \"Comment LINK\" or a \"Shop now\" ending for ads."],
 [ic('<path d="M14 22a8 8 0 0 1 14-5M30 22a8 8 0 0 1-14 5"/><path d="M28 12v5h-5M16 32v-5h5"/>'),"Revisions included","Want a different line, cut or caption? Ask, and we fix it."]
@@ -371,7 +372,7 @@ return live;
 const faqs = [
 ["Is the first reel really free?",""],
 ["Do I need to send the product?","No. We work from your product link or photos. Nothing is shipped and there is no shoot."],
-["Will it look exactly like my product?","That is our first rule. Every scene is checked against your real photos for colour, print, buttons and shape. If something doesn't match, we redo it before you see it."],
+["Will it look exactly like my product?","On your order, we check each scene against your product photos for colour, print, buttons and shape, and redo scenes that don't match before delivery. If a detail is not clear in your photos, we ask for more first."],
 ["Which products work best?","Fashion, jewellery, beauty, home decor, bags, gadgets, kitchen and food — anything with clear product photos."],
 ["Are real creators in the videos?","No. The people, rooms and voices are AI-generated. The reels look like natural creator content, but no real influencer appears in or endorses your product."],
 ["Should I label the reels as AI?","Instagram asks for realistic AI-generated content to be labelled and offers an AI label when you post. We recommend using it."],
