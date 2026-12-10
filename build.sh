@@ -14,8 +14,8 @@ while IFS='|' read -r n j a b; do
     && ffmpeg -nostdin -v error -y -ss 1.2 -i v/$n.mp4 -frames:v 1 -q:v 4 v/$n.jpg \
     && ffmpeg -nostdin -v error -y -i v/$n.jpg -vf scale=360:-2 -q:v 5 v/$n-s.jpg && echo "ok $n"
 done < list.txt
-# Hero poster: the jhumka frame at 5.5 s shows the product clearly ("Watch them swing").
-if [ -f v/jhumka.mp4 ]; then
-  ffmpeg -nostdin -v error -y -ss 5.5 -i v/jhumka.mp4 -frames:v 1 -q:v 4 v/hero.jpg
+# Hero poster: the bandhani dupatta frame at 3.2 s shows the fabric lifted with its pattern visible.
+if [ -f v/dupatta.mp4 ]; then
+  ffmpeg -nostdin -v error -y -ss 3.2 -i v/dupatta.mp4 -frames:v 1 -q:v 4 v/hero.jpg
   ffmpeg -nostdin -v error -y -i v/hero.jpg -vf scale=360:-2 -q:v 5 v/hero-s.jpg
 fi
