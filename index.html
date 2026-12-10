@@ -205,8 +205,8 @@ body.playing .wa{opacity:0;pointer-events:none}
 
 <header class="hero" id="top"><div class="wrap">
 <div>
-<h1>Turn your product photos into <em>ready&#8209;to&#8209;post reels</em></h1>
-<p class="lead">For Meesho sellers, Instagram shops and online brands. Approve your script first. Get a reel with voiceover, captions and a cover.</p>
+<h1>Turn your product photos into <em>ready&#8209;to&#8209;post reels</em>.</h1>
+<p class="lead">For Meesho sellers, Instagram shops and online brands. Approve your script first. Get your reel with voiceover, captions and a cover.</p>
 <div class="cta"><a class="btn pri" id="heroCta" href="#order" data-plan="free">Request a free sample</a></div>
 <p class="offerline" id="heroOffer"><b>First reel free</b> · then ₹50 a reel until 9 Jan 2027 · <a href="#pricing">See pricing</a></p>
 </div>
@@ -215,13 +215,13 @@ body.playing .wa{opacity:0;pointer-events:none}
 
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
 <p class="kick">Concept demos</p>
-<h2>See the reel style before you order</h2>
-<p class="lead">Three demos from different categories. Tap to play with sound.</p>
+<h2>See what your reel could look like.</h2>
+<p class="lead">Three more concept demos from different categories. Tap to play with sound.</p>
 <div class="fgrid" id="featured"></div>
 <div class="note"><b>About these demos</b>These are concept demos made from written briefs for generic products. They are not client work and were not made from real product photos. They have captions and ambient sound only; your reel includes the voiceover you choose. All scenes, people and voices are AI-generated.</div>
-<div class="more-row"><button type="button" class="btn ghost" id="allBtn" aria-expanded="false" aria-controls="all">Browse all demos</button></div>
+<div class="more-row"><button type="button" class="btn ghost" id="allBtn" aria-expanded="false" aria-controls="all">Browse demos</button></div>
 <div id="all" hidden>
-<h3 id="allHead" tabindex="-1">All concept demos</h3>
+<h3 id="allHead" tabindex="-1">More concept demos</h3>
 <div class="chips" id="chips" role="group" aria-label="Filter demos by category"></div>
 <div class="grid" id="grid"></div>
 <div class="more-row"><button type="button" class="btn ghost" id="more" hidden></button></div>
@@ -307,13 +307,20 @@ const BULK_MIN = 20;
 
 const reels = [{"v": "beauty", "t": "Face serum", "c": "Beauty"}, {"v": "home", "t": "Boucle cushion", "c": "Home"}, {"v": "gadget", "t": "Wireless earbuds", "c": "Gadgets"}, {"v": "bag", "t": "Leather handbag", "c": "Bags"}, {"v": "kitchen", "t": "Homemade mango pickle", "c": "Food"}, {"v": "saree", "t": "Silk saree", "c": "Fashion"}, {"v": "anarkali", "t": "Anarkali suit", "c": "Fashion"}, {"v": "jhumka", "t": "Oxidised jhumkas", "c": "Jewellery"}, {"v": "lipstick", "t": "Matte lipstick", "c": "Beauty"}, {"v": "lamp", "t": "Table lamp", "c": "Home"}, {"v": "speaker", "t": "Bluetooth speaker", "c": "Gadgets"}, {"v": "tote", "t": "Canvas tote", "c": "Bags"}, {"v": "sneakers", "t": "White sneakers", "c": "Footwear"}, {"v": "masala", "t": "Garam masala", "c": "Food"}, {"v": "toys", "t": "Wooden toys", "c": "Kids"}, {"v": "yogamat", "t": "Yoga mat", "c": "Fitness"}, {"v": "jeans", "t": "Wide-leg jeans", "c": "Fashion"}, {"v": "coord", "t": "Linen co-ord set", "c": "Fashion"}, {"v": "bangles", "t": "Glass bangles", "c": "Jewellery"}, {"v": "kajal", "t": "Kajal pencil", "c": "Beauty"}, {"v": "bedsheet", "t": "Cotton bedsheet", "c": "Home"}, {"v": "smartwatch", "t": "Smartwatch", "c": "Gadgets"}, {"v": "sling", "t": "Sling bag", "c": "Bags"}, {"v": "heels", "t": "Block heels", "c": "Footwear"}, {"v": "namkeen", "t": "Namkeen", "c": "Food"}, {"v": "kidsdress", "t": "Kids party dress", "c": "Kids"}, {"v": "bottle", "t": "Steel bottle", "c": "Fitness"}, {"v": "tshirt", "t": "Oversized tee", "c": "Fashion"}, {"v": "mangalsutra", "t": "Mangalsutra", "c": "Jewellery"}, {"v": "facewash", "t": "Face wash", "c": "Beauty"}, {"v": "curtains", "t": "Sheer curtains", "c": "Home"}, {"v": "powerbank", "t": "Power bank", "c": "Gadgets"}, {"v": "backpack", "t": "Laptop backpack", "c": "Bags"}, {"v": "juttis", "t": "Embroidered juttis", "c": "Footwear"}, {"v": "ghee", "t": "Desi ghee", "c": "Food"}, {"v": "lehenga", "t": "Party lehenga", "c": "Fashion"}, {"v": "anklet", "t": "Silver payal", "c": "Jewellery"}, {"v": "sunscreen", "t": "Sunscreen", "c": "Beauty"}, {"v": "planter", "t": "Ceramic planter", "c": "Home"}, {"v": "neckband", "t": "Neckband earphones", "c": "Gadgets"}, {"v": "clutch", "t": "Party clutch", "c": "Bags"}, {"v": "honey", "t": "Raw honey", "c": "Food"}, {"v": "shirt", "t": "Men's linen shirt", "c": "Fashion"}, {"v": "nosering", "t": "Nose pin", "c": "Jewellery"}, {"v": "hairoil", "t": "Hair oil", "c": "Beauty"}, {"v": "wallclock", "t": "Wall clock", "c": "Home"}, {"v": "tripod", "t": "Phone tripod", "c": "Gadgets"}, {"v": "tea", "t": "Masala chai", "c": "Food"}, {"v": "dupatta", "t": "Bandhani dupatta", "c": "Fashion"}, {"v": "bracelet", "t": "Charm bracelet", "c": "Jewellery"}, {"v": "nailpaint", "t": "Nail paint", "c": "Beauty"}, {"v": "rug", "t": "Jute rug", "c": "Home"}, {"v": "mixer", "t": "Mini blender", "c": "Gadgets"}, {"v": "cookware", "t": "Non-stick pan", "c": "Food"}, {"v": "kurta", "t": "Men's kurta", "c": "Fashion"}, {"v": "choker", "t": "Kundan choker", "c": "Jewellery"}, {"v": "perfume", "t": "Perfume", "c": "Beauty"}, {"v": "candle", "t": "Scented candle", "c": "Home"}, {"v": "ringlight", "t": "Ring light", "c": "Gadgets"}, {"v": "nightsuit", "t": "Cotton night suit", "c": "Fashion"}, {"v": "watch", "t": "Women's watch", "c": "Jewellery"}, {"v": "facemask", "t": "Clay face mask", "c": "Beauty"}, {"v": "storage", "t": "Storage boxes", "c": "Home"}, {"v": "hairdryer", "t": "Hair dryer", "c": "Beauty"}];
 const byV = Object.fromEntries(reels.map(r => [r.v, r]));
-// Chosen after reviewing the footage: product visible early, steady shots, captions that match the action.
-const HERO = {v: "jhumka", fmt: "On-model try-on with a detail shot · 10&nbsp;s"};
+// Chosen after watching each clip in full. Jhumkas were the first choice for the hero, but the earring
+// changes from a hook to a stud with a chain at about 3 s, so Bandhani dupatta is the hero.
+const HERO = {v: "dupatta", fmt: "Fabric reveal against the evening light · 10&nbsp;s"};
 const FEATURED = [
-  {v: "bangles", fmt: "Hand close-up with the bangles' clink · 10&nbsp;s"},
-  {v: "saree", fmt: "Mirror drape with a zari border close-up · 10&nbsp;s"},
-  {v: "kitchen", fmt: "Tabletop serving shot · 10&nbsp;s"}
+  {v: "bag", fmt: "Walk-in, then the clasp and leather grain up close · 10&nbsp;s"},
+  {v: "lamp", fmt: "Lamp switched on at a bedside table · 10&nbsp;s"},
+  {v: "home", fmt: "Cushion placed on a sofa, then a texture close-up · 10&nbsp;s"}
 ];
+// Not shown publicly. Files stay in the build for possible reuse.
+const REWORK = ["beauty","anarkali","speaker","toys","yogamat","smartwatch","bottle","facewash","juttis","sunscreen","wallclock","bracelet","mixer","kurta","perfume","candle","ringlight","watch","hairdryer"]; // held for rework
+const UNLISTED = ["jeans","kajal","heels","powerbank","nosering","cookware"]; // removed from public listings
+const PUBLIC = reels.filter(r => !REWORK.includes(r.v) && !UNLISTED.includes(r.v));
+const SHOWN = new Set([HERO.v, ...FEATURED.map(f => f.v)]);
+const BROWSE = PUBLIC.filter(r => !SHOWN.has(r.v)); // featured set is not repeated in the browse list
 
 /* ---------- Player: posters load as images; video is fetched only on play ---------- */
 const ICON = {
@@ -376,13 +383,13 @@ $('featured').innerHTML = FEATURED.map(f => playerHTML(byV[f.v], {fmt: f.fmt, si
 watchPosters($('featured'));
 
 /* ---------- All demos (hidden until asked) ---------- */
-const cats = ["All", ...new Set(reels.map(r => r.c))];
+const cats = ["All", ...new Set(BROWSE.map(r => r.c))];
 const PAGE = 8;
 let cur = "All", shown = PAGE, built = false;
 const chips = $('chips'), grid = $('grid');
 const drawGrid = () => {
   stopCurrent();
-  const all = cur === "All" ? reels : reels.filter(r => r.c === cur);
+  const all = cur === "All" ? BROWSE : BROWSE.filter(r => r.c === cur);
   const list = all.slice(0, shown);
   $('more').hidden = all.length <= shown;
   $('more').textContent = 'Load more demos (' + (all.length - shown) + ' left)';
@@ -392,9 +399,9 @@ const drawGrid = () => {
 };
 $('allBtn').addEventListener('click', () => {
   const box = $('all'), open = box.hidden;
-  box.hidden = !open; $('allBtn').setAttribute('aria-expanded', open); $('allBtn').textContent = open ? 'Hide all demos' : 'Browse all demos';
+  box.hidden = !open; $('allBtn').setAttribute('aria-expanded', open); $('allBtn').textContent = open ? 'Hide demos' : 'Browse demos';
   if (open) {
-    if (!built) { chips.innerHTML = cats.map(c => `<button type="button" class="chip" aria-pressed="${c === cur}" data-c="${c}">${c}<small>${c === 'All' ? reels.length : reels.filter(r => r.c === c).length}</small></button>`).join(''); drawGrid(); built = true; }
+    if (!built) { chips.innerHTML = cats.map(c => `<button type="button" class="chip" aria-pressed="${c === cur}" data-c="${c}">${c}<small>${c === 'All' ? BROWSE.length : BROWSE.filter(r => r.c === c).length}</small></button>`).join(''); drawGrid(); built = true; }
     $('allHead').focus();
   } else stopCurrent();
 });
@@ -423,7 +430,7 @@ const faqs = [
 ["How does payment work?","We confirm the script with you first. For paid reels, UPI details are shared on WhatsApp before production starts."]
 ];
 $('faqs').innerHTML = faqs.map(([q,a],i) => `<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
-$('cat').innerHTML = cats.slice(1).concat(['Other']).map(c => `<option>${c}</option>`).join('');
+$('cat').innerHTML = [...new Set(reels.map(r => r.c))].concat(['Other']).map(c => `<option>${c}</option>`).join('');
 $('yr').textContent = new Date().getFullYear();
 
 // Every order button picks its plan in the form.
