@@ -48,10 +48,10 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 .links .btn{min-height:42px;padding:0 18px;color:#fff}
 @media(max-width:760px){.links .opt{display:none}}
 </style>
-<div class="offer">Launch offer: <b>first reel free</b>, then <b>₹50 a reel</b> · <span id="left1">one month only</span> · <a href="#order">Claim now</a></div>
+<div class="offer" id="offerBar">Launch offer: <b>first reel free</b>, then <b>₹50 a reel</b> · <span id="left1">until 9 Jan 2027</span> · <a href="#order" data-plan="free">Claim now</a></div>
 <nav><div class="wrap">
 <a class="logo" href="#top"><i></i>ReelKaro</a>
-<div class="links"><a class="opt" href="#work">Work</a><a class="opt" href="#how">Process</a><a class="opt" href="#pricing">Pricing</a><a class="opt" href="#faq">FAQ</a><a class="btn pri" href="#order">Get free reel</a></div>
+<div class="links"><a class="opt" href="#work">Work</a><a class="opt" href="#how">Process</a><a class="opt" href="#pricing">Pricing</a><a class="opt" href="#faq">FAQ</a><a class="btn pri" href="#order" data-plan="free">Get free reel</a></div>
 </div></nav>
 
 <style>
@@ -76,10 +76,10 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 @media(max-width:560px){.f4{display:none}.phone{width:43vw}.f3{width:45vw}.f2{transform:translateY(16px) rotate(-3deg)}}
 </style>
 <header class="band hero" id="top"><div class="wrap">
-<p class="pill"><span>New</span>First reel free · then ₹50 a reel</p>
+<p class="pill"><span>New</span><i id="heroOffer" style="font-style:normal">First reel free · then ₹50 a reel</i></p>
 <h1>Product reels for <em>Meesho sellers</em> and online brands.</h1>
 <p class="lead">Send a product link or clear photos. Get a vertical reel with a script, Hinglish, Hindi or English voiceover, captions and a cover. You approve the script before we produce it.</p>
-<div class="cta"><a class="btn pri" href="#order">Get your first reel free</a><a class="btn ghost" href="#work">Watch sample reels</a></div>
+<div class="cta"><a class="btn pri" href="#order" data-plan="free">Get your first reel free</a><a class="btn ghost" href="#work">Watch sample reels</a></div>
 <ul class="trust"><li>No payment for first reel</li><li>No shoot, no product shipping</li><li>Script approved by you</li></ul>
 <div class="fan" aria-label="Sample reels">
 <div class="phone f2"><span class="tagc">Beauty</span><video src="v/lipstick.mp4" poster="v/lipstick.jpg" muted loop playsinline preload="none" data-hero></video></div>
@@ -165,6 +165,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 .plan li{padding-left:28px;position:relative;font-size:15px}
 .plan li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--co) 16%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%23c93a17' stroke-width='2'/%3E%3C/svg%3E") center/100%}
 .plan .btn{width:100%}
+.terms{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.45;display:grid;gap:4px}.terms b{font-weight:700}
+form .terms{background:#fff4ee;border:1.5px solid #f2c7b8;color:#3a2530;margin:0}
 .plan:not(.hot) .btn{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:none}
 .cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .cd div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;text-align:center;min-width:84px}
@@ -173,12 +175,12 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan.hot{transform:none}}
 </style>
 <section class="band" id="pricing"><div class="wrap">
-<div style="text-align:center"><p class="kick">Launch offer</p><h2>Our lowest price ever. One month only.</h2>
-<p class="lead" style="margin-inline:auto">Try us free. Like it? Every reel after that is just ₹50 — same quality, same checks, same revisions.</p>
-<p class="tiny" style="margin-top:14px">Offer ends 9 January 2027, 11:59 pm IST.</p>
+<div style="text-align:center"><p class="kick" id="pKick">Launch offer</p><h2 id="pTitle">Our lowest price ever. One month only.</h2>
+<p class="lead" style="margin-inline:auto" id="pLead">Try us free. Like it? Every reel after that is just ₹50 — same quality, same checks, same revisions.</p>
+<p class="tiny" style="margin-top:14px" id="pEnds">Offer ends 9 January 2027, 11:59 pm IST.</p>
 <div class="cd" id="cd" aria-label="Time left in launch offer"></div></div>
 <div class="plans" id="plans"></div>
-<p class="tiny" style="text-align:center">One free sample per brand or shop. ₹50 applies to reels ordered by 9 January 2027, 11:59 pm IST. Delivery time starts when you approve the script. Prices in INR.</p>
+<p class="tiny" style="text-align:center" id="pNote">One free sample per brand or shop. ₹50 applies to reels ordered by 9 January 2027, 11:59 pm IST. Delivery time starts when you approve the script. Prices in INR.</p>
 </div></section>
 
 <style>
@@ -221,7 +223,7 @@ form .btn.ghost{color:#22111a;border-color:#22111a}
 <div>
 <p class="kick" id="okick">Free sample reel</p><h2>Tell us about your product.</h2>
 <p class="lead">We'll turn your details into a WhatsApp message. Send it, and you'll get the script for approval before we start.</p>
-<ul class="perks"><li>No payment for your first reel</li><li>Script approved by you first</li><li>Then ₹50 a reel for the launch month</li></ul>
+<ul class="perks"><li>No payment for your first reel</li><li>Script approved by you first</li><li id="perkPaid">Then ₹50 a reel until 9 January 2027</li></ul>
 <p class="contact">WhatsApp <a id="waShow" href="https://wa.me/918493849690" target="_blank" rel="noopener" style="color:#fff;font-weight:700">+91 84938 49690</a></p>
 </div>
 <form id="f" novalidate>
@@ -229,11 +231,12 @@ form .btn.ghost{color:#22111a;border-color:#22111a}
 <label>Product link<input id="ln" inputmode="url" placeholder="https://"></label>
 <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="ph" style="width:22px;min-height:22px;height:22px;flex:none"> I'll send photos on WhatsApp instead</label>
 <div class="row2"><label>Category<select id="cat"></select></label><label>Voiceover<select id="lg"><option>Hinglish</option><option>Hindi</option><option>English</option><option>Music only</option></select></label></div>
-<div class="row2"><label>What you want<select id="pkg"><option value="free">Free sample reel</option><option value="paid">Reels at ₹50 each</option><option value="bulk">Bulk — 20+ reels</option></select></label><label id="qtyw" hidden>Number of reels<input id="qty" type="number" min="1" max="500" value="3" inputmode="numeric"></label></div>
+<div class="row2"><label>What you want<select id="pkg"><option value="free">Free sample reel</option><option value="paid" id="optPaid">Reels at ₹50 each</option><option value="bulk">Bulk — 20+ reels</option></select></label><label id="qtyw" hidden>Number of reels<input id="qty" type="number" min="1" max="500" value="3" inputmode="numeric"></label></div>
+<div class="terms" id="fTerms" hidden></div>
 <div class="row2"><label>Call to action<select id="ct"><option>Link in bio</option><option>Comment LINK</option><option>Shop now (ads)</option></select></label></div>
 <label>Notes <small>style, offer, things to avoid</small><textarea id="nt"></textarea></label>
 <p class="err" id="er" role="alert"></p>
-<button class="btn pri" type="submit">Continue to WhatsApp</button>
+<button class="btn pri" type="submit" id="sub">Continue to WhatsApp</button>
 <div class="out" id="out"><pre id="msg"></pre><div class="acts"><a class="btn pri" id="wa" href="#">Open WhatsApp</a><button class="btn ghost" type="button" id="cp">Copy message</button></div></div>
 </form>
 </div></section>
@@ -252,13 +255,27 @@ footer .logo{color:#f7ede8;font-size:17px}
 @media(max-width:720px){.wa{bottom:84px;right:14px;width:56px;height:56px;padding:0;justify-content:center}.wa span{display:none}}
 </style>
 <a class="wa" href="https://wa.me/918493849690?text=Hi%20ReelKaro%2C%20I%20want%20to%20know%20about%20AI%20UGC%20reels." target="_blank" rel="noopener" aria-label="Chat on WhatsApp: +91 84938 49690"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.6S22 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Chat on WhatsApp</span></a>
-<div class="stk" id="stk"><a class="btn pri" href="#order">Get your first reel free</a></div>
+<div class="stk" id="stk"><a class="btn pri" href="#order" data-plan="free">Get your first reel free</a></div>
 <footer><div class="wrap"><a class="logo" href="#top"><i></i>ReelKaro</a><span>AI-made UGC-style reels for online sellers and brands.</span><span style="margin-left:auto">© <span id="yr"></span> ReelKaro</span></div></footer>
 
 <script>
 {
-const WA_NUMBER = "918493849690"; // WhatsApp number with country code, digits only, e.g. 919876543210
+const WA_NUMBER = "918493849690"; // WhatsApp Business number with country code, digits only
 const $ = id => document.getElementById(id);
+
+// One launch-offer configuration for the banner, hero, pricing, FAQ and order form.
+// The free sample is a standing policy and does not depend on the paid deadline.
+const OFFER = {
+  price: "₹50",
+  // First moment AFTER the offer: 10 Jan 2027 00:00:00 IST (= 9 Jan 18:30:00 UTC).
+  // Reels ordered up to 9 January 2027, 11:59:59 pm IST get the launch price.
+  endsAt: Date.UTC(2027, 0, 9, 18, 30, 0),
+  endsLong: "9 January 2027, 11:59 pm IST",
+  endsShort: "9 Jan 2027",
+  paidTerms: ["1 round of changes per reel", "Delivery in 3–4 days after script approval"],
+  freePolicy: "One free sample per brand or shop"
+};
+const offerLive = () => Date.now() < OFFER.endsAt;
 
 const reels = [{"v": "beauty", "t": "Face serum", "c": "Beauty"}, {"v": "home", "t": "Boucle cushion", "c": "Home"}, {"v": "gadget", "t": "Wireless earbuds", "c": "Gadgets"}, {"v": "bag", "t": "Leather handbag", "c": "Bags"}, {"v": "kitchen", "t": "Homemade mango pickle", "c": "Food"}, {"v": "saree", "t": "Silk saree", "c": "Fashion"}, {"v": "anarkali", "t": "Anarkali suit", "c": "Fashion"}, {"v": "jhumka", "t": "Oxidised jhumkas", "c": "Jewellery"}, {"v": "lipstick", "t": "Matte lipstick", "c": "Beauty"}, {"v": "lamp", "t": "Table lamp", "c": "Home"}, {"v": "speaker", "t": "Bluetooth speaker", "c": "Gadgets"}, {"v": "tote", "t": "Canvas tote", "c": "Bags"}, {"v": "sneakers", "t": "White sneakers", "c": "Footwear"}, {"v": "masala", "t": "Garam masala", "c": "Food"}, {"v": "toys", "t": "Wooden toys", "c": "Kids"}, {"v": "yogamat", "t": "Yoga mat", "c": "Fitness"}, {"v": "jeans", "t": "Wide-leg jeans", "c": "Fashion"}, {"v": "coord", "t": "Linen co-ord set", "c": "Fashion"}, {"v": "bangles", "t": "Glass bangles", "c": "Jewellery"}, {"v": "kajal", "t": "Kajal pencil", "c": "Beauty"}, {"v": "bedsheet", "t": "Cotton bedsheet", "c": "Home"}, {"v": "smartwatch", "t": "Smartwatch", "c": "Gadgets"}, {"v": "sling", "t": "Sling bag", "c": "Bags"}, {"v": "heels", "t": "Block heels", "c": "Footwear"}, {"v": "namkeen", "t": "Namkeen", "c": "Food"}, {"v": "kidsdress", "t": "Kids party dress", "c": "Kids"}, {"v": "bottle", "t": "Steel bottle", "c": "Fitness"}, {"v": "tshirt", "t": "Oversized tee", "c": "Fashion"}, {"v": "mangalsutra", "t": "Mangalsutra", "c": "Jewellery"}, {"v": "facewash", "t": "Face wash", "c": "Beauty"}, {"v": "curtains", "t": "Sheer curtains", "c": "Home"}, {"v": "powerbank", "t": "Power bank", "c": "Gadgets"}, {"v": "backpack", "t": "Laptop backpack", "c": "Bags"}, {"v": "juttis", "t": "Embroidered juttis", "c": "Footwear"}, {"v": "ghee", "t": "Desi ghee", "c": "Food"}, {"v": "lehenga", "t": "Party lehenga", "c": "Fashion"}, {"v": "anklet", "t": "Silver payal", "c": "Jewellery"}, {"v": "sunscreen", "t": "Sunscreen", "c": "Beauty"}, {"v": "planter", "t": "Ceramic planter", "c": "Home"}, {"v": "neckband", "t": "Neckband earphones", "c": "Gadgets"}, {"v": "clutch", "t": "Party clutch", "c": "Bags"}, {"v": "honey", "t": "Raw honey", "c": "Food"}, {"v": "shirt", "t": "Men's linen shirt", "c": "Fashion"}, {"v": "nosering", "t": "Nose pin", "c": "Jewellery"}, {"v": "hairoil", "t": "Hair oil", "c": "Beauty"}, {"v": "wallclock", "t": "Wall clock", "c": "Home"}, {"v": "tripod", "t": "Phone tripod", "c": "Gadgets"}, {"v": "tea", "t": "Masala chai", "c": "Food"}, {"v": "dupatta", "t": "Bandhani dupatta", "c": "Fashion"}, {"v": "bracelet", "t": "Charm bracelet", "c": "Jewellery"}, {"v": "nailpaint", "t": "Nail paint", "c": "Beauty"}, {"v": "rug", "t": "Jute rug", "c": "Home"}, {"v": "mixer", "t": "Mini blender", "c": "Gadgets"}, {"v": "cookware", "t": "Non-stick pan", "c": "Food"}, {"v": "kurta", "t": "Men's kurta", "c": "Fashion"}, {"v": "choker", "t": "Kundan choker", "c": "Jewellery"}, {"v": "perfume", "t": "Perfume", "c": "Beauty"}, {"v": "candle", "t": "Scented candle", "c": "Home"}, {"v": "ringlight", "t": "Ring light", "c": "Gadgets"}, {"v": "nightsuit", "t": "Cotton night suit", "c": "Fashion"}, {"v": "watch", "t": "Women's watch", "c": "Jewellery"}, {"v": "facemask", "t": "Clay face mask", "c": "Beauty"}, {"v": "storage", "t": "Storage boxes", "c": "Home"}, {"v": "hairdryer", "t": "Hair dryer", "c": "Beauty"}];
 const cats = ["All", ...new Set(reels.map(r => r.c))];
@@ -305,26 +322,54 @@ const feats = [
 ];
 $('feat').innerHTML = feats.map(([i,t,p]) => `<div>${i}<h3>${t}</h3><p>${p}</p></div>`).join('');
 
-const plans = [
-{name:"Free sample", price:"Free", per:"One reel per brand or shop", btn:"Request free sample", pk:0, items:["One complete 10–20 second reel","Script, voiceover and captions","Cover image and caption","1 round of changes","Delivery in 2–3 days after script approval"]},
-{name:"Launch pilot", price:"₹50", per:"per reel · until 9 Jan 2027", hot:true, badge:"Launch price", btn:"Order at ₹50", pk:1, items:["Same reel as the free sample","Hinglish, Hindi or English voice","1 round of changes per reel","Delivery in 3–4 days after script approval","Extra hook versions count as extra reels"]},
-{name:"Bulk and agencies", price:"Let's talk", per:"20+ reels or regular work", btn:"Message us", pk:2, items:["Your full catalogue","Fixed weekly delivery","Brand-matched style and voice","Priority turnaround","One point of contact"]}
+const termsHtml = () => OFFER.paidTerms.map(t => `<span>${t}</span>`).join('');
+const plansFor = live => [
+{name:"Free sample", price:"Free", per:OFFER.freePolicy.replace('One free sample', 'One reel'), btn:"Request free sample", plan:"free", items:["One complete 10–20 second reel","Script, voiceover and captions","Cover image and caption","1 round of changes","Delivery in 2–3 days after script approval"]},
+live
+? {name:"Launch pilot", price:OFFER.price, per:"per reel · until " + OFFER.endsShort, hot:true, badge:"Launch price", btn:"Order at " + OFFER.price, plan:"paid", terms:true, items:["Same reel as the free sample","Hinglish, Hindi or English voice","Script approved by you before production"]}
+: {name:"More reels", price:"Quote", per:"Price confirmed on WhatsApp", btn:"Request a quote", plan:"paid", items:["Same reel as the free sample","Hinglish, Hindi or English voice","Price and delivery confirmed before you pay"]},
+{name:"Bulk and agencies", price:"Let's talk", per:"20+ reels or regular work", btn:"Message us", plan:"bulk", items:["Your full catalogue","Fixed weekly delivery","Brand-matched style and voice","Priority turnaround","One point of contact"]}
 ];
-$('plans').innerHTML = plans.map(p => `<div class="plan${p.hot?' hot':''}"><div class="top"><h3>${p.name}</h3>${p.badge?`<span class="badge">${p.badge}</span>`:''}</div><div class="price">${p.price}</div><div class="per">${p.per}</div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn pri" href="#order" data-pk="${p.pk}">${p.btn}</a></div>`).join('');
-document.querySelectorAll('[data-pk]').forEach(a => a.addEventListener('click', () => { $('pkg').selectedIndex = +a.dataset.pk; syncPkg(); }));
+const drawPlans = live => { $('plans').innerHTML = plansFor(live).map(p => `<div class="plan${p.hot?' hot':''}"><div class="top"><h3>${p.name}</h3>${p.badge?`<span class="badge">${p.badge}</span>`:''}</div><div class="price">${p.price}</div><div class="per">${p.per}</div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${p.terms?`<p class="terms" aria-label="Launch pilot terms">${termsHtml()}</p>`:''}<a class="btn pri" href="#order" data-plan="${p.plan}">${p.btn}</a></div>`).join(''); };
 
-const END = new Date(Date.UTC(2027, 0, 9, 18, 29, 59)); // 9 Jan 2027, 11:59:59 pm IST
-const tick = () => {
-const ms = END - new Date();
-if (ms <= 0) { $('cd').innerHTML = '<div><b>Ended</b><span>launch offer</span></div>'; $('left1').textContent = 'offer ended'; const hp = document.querySelector('.plan.hot'); if (hp) hp.remove(); [...$('pkg').options].forEach(o => { if (o.value === 'paid') o.remove(); }); return; }
-const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60;
-$('cd').innerHTML = [[d,'days'],[h,'hours'],[m,'minutes']].map(([n,l]) => `<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
-$('left1').textContent = d >= 1 ? 'only ' + d + (d === 1 ? ' day' : ' days') + ' left' : 'last day';
+// Every order button picks its plan in the form.
+document.addEventListener('click', e => { const a = e.target.closest('[data-plan]'); if (!a) return; $('pkg').value = a.dataset.plan; syncPkg(); });
+
+let shownLive = null;
+const applyOffer = () => {
+const live = offerLive();
+if (live === shownLive) return live;
+shownLive = live;
+// 1. Banner
+$('offerBar').innerHTML = live
+? `Launch offer: <b>first reel free</b>, then <b>${OFFER.price} a reel</b> · <span id="left1">until ${OFFER.endsShort}</span> · <a href="#order" data-plan="free">Claim now</a>`
+: `<b>First reel free</b> for every brand or shop · <a href="#order" data-plan="free">Request your free sample</a>`;
+// 2. Hero
+$('heroOffer').textContent = live ? `First reel free · then ${OFFER.price} a reel` : 'First reel free for every brand or shop';
+// 3. Pricing
+$('pKick').textContent = live ? 'Launch offer' : 'Pricing';
+$('pTitle').textContent = live ? 'Our lowest price ever. One month only.' : 'Start free. Then get a quote.';
+$('pLead').textContent = live ? `Try us free. Like it? Every reel after that is just ${OFFER.price} — same quality, same checks, same revisions.` : 'Try one reel free. For more reels, tell us how many you need and we will confirm the price on WhatsApp before you pay.';
+$('pEnds').hidden = !live; $('cd').hidden = !live;
+$('pEnds').textContent = 'Offer ends ' + OFFER.endsLong + '.';
+$('pNote').textContent = live
+? `${OFFER.freePolicy}. ${OFFER.price} applies to reels ordered by ${OFFER.endsLong}. Delivery time starts when you approve the script. Prices in INR.`
+: `${OFFER.freePolicy}. Paid reels are quoted on WhatsApp before production. Prices in INR.`;
+drawPlans(live);
+// 4. FAQ
+const fa = document.querySelector('#faqs details p');
+if (fa) fa.textContent = live
+? `Yes. ${OFFER.freePolicy}, no payment details needed. If you like it, order more at ${OFFER.price} each until ${OFFER.endsLong}.`
+: `Yes. ${OFFER.freePolicy}, no payment details needed. If you like it, request a quote for more reels on WhatsApp.`;
+// 5. Order form
+$('perkPaid').textContent = live ? `Then ${OFFER.price} a reel until ${OFFER.endsLong.replace(', 11:59 pm IST','')}` : 'More reels? Request a quote on WhatsApp';
+$('optPaid').textContent = live ? `Reels at ${OFFER.price} each` : 'More reels — request a quote';
+syncPkg();
+return live;
 };
-tick(); setInterval(tick, 30000);
 
 const faqs = [
-["Is the first reel really free?","Yes. One free reel per brand or shop, no payment details needed. If you like it, order more at ₹50 each until 9 January 2027."],
+["Is the first reel really free?",""],
 ["Do I need to send the product?","No. We work from your product link or photos. Nothing is shipped and there is no shoot."],
 ["Will it look exactly like my product?","That is our first rule. Every scene is checked against your real photos for colour, print, buttons and shape. If something doesn't match, we redo it before you see it."],
 ["Which products work best?","Fashion, jewellery, beauty, home decor, bags, gadgets, kitchen and food — anything with clear product photos."],
@@ -338,11 +383,25 @@ $('faqs').innerHTML = faqs.map(([q,a],i) => `<details${i===0?' open':''}><summar
 $('cat').innerHTML = cats.slice(1).concat(['Other']).map(c => `<option>${c}</option>`).join('');
 $('yr').textContent = new Date().getFullYear();
 
-const syncPkg = () => {
-const k = $('pkg').value;
+function syncPkg() {
+const k = $('pkg').value, live = offerLive();
 $('qtyw').hidden = k === 'free';
-$('okick').textContent = k === 'free' ? 'Free sample reel' : k === 'paid' ? 'Reels at ₹50 each' : 'Bulk order';
+$('okick').textContent = k === 'free' ? 'Free sample reel' : k === 'paid' ? (live ? `Reels at ${OFFER.price} each` : 'Request a quote') : 'Bulk order';
+const showTerms = k === 'paid' && live;
+$('fTerms').hidden = !showTerms;
+$('fTerms').innerHTML = showTerms ? termsHtml() : '';
+$('sub').textContent = k === 'paid' && !live ? 'Request a quote on WhatsApp' : 'Continue to WhatsApp';
+$('out').classList.remove('show');
+}
+const tick = () => {
+const live = applyOffer();
+if (!live) return;
+const ms = OFFER.endsAt - Date.now();
+const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60;
+$('cd').innerHTML = [[d,'days'],[h,'hours'],[m,'minutes']].map(([n,l]) => `<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+$('left1').textContent = d >= 1 ? 'only ' + d + (d === 1 ? ' day' : ' days') + ' left' : 'last day';
 };
+tick(); setInterval(tick, 30000);
 $('pkg').addEventListener('change', syncPkg);
 $('ph').addEventListener('change', () => { $('ln').disabled = $('ph').checked; });
 
@@ -350,14 +409,20 @@ $('f').addEventListener('submit', e => {
 e.preventDefault();
 if (!$('nm').value.trim()) { $('er').textContent = 'Please add your name.'; $('nm').focus(); return; }
 if (!$('ph').checked && !$('ln').value.trim()) { $('er').textContent = 'Please paste a product link, or tick “I\'ll send photos on WhatsApp”.'; $('ln').focus(); return; }
-const k = $('pkg').value;
+tick(); // re-check the deadline at the moment of ordering
+const k = $('pkg').value, live = offerLive(), n = Math.max(1, Math.round(+$('qty').value) || 1);
 $('er').textContent = '';
-const msg = [(k === 'free' ? 'Hi ReelKaro, I would like a free sample reel.' : k === 'paid' ? 'Hi ReelKaro, I would like to order reels at ₹50 each.' : 'Hi ReelKaro, I would like a bulk reel order.'),'',
+const plan = k === 'free' ? 'Free sample reel (' + OFFER.freePolicy.toLowerCase() + ')'
+: k === 'paid' ? (live ? `Launch pilot, ${OFFER.price} per reel (offer until ${OFFER.endsShort})` : 'More reels, request a quote')
+: 'Bulk, 20+ reels';
+const msg = [(k === 'free' ? 'Hi ReelKaro, I would like a free sample reel.' : k === 'paid' ? (live ? `Hi ReelKaro, I would like to order reels at ${OFFER.price} each.` : 'Hi ReelKaro, I would like a quote for more reels.') : 'Hi ReelKaro, I would like a bulk reel order.'),'',
+'Plan: ' + plan,
+k !== 'free' && 'Number of reels: ' + n,
+k === 'paid' && live && 'Terms: ' + OFFER.paidTerms.join('; '),
 'Name: ' + $('nm').value.trim(),
 $('br').value.trim() && 'Brand: ' + $('br').value.trim(),
-'Product: ' + ($('ph').checked ? 'I will send photos here' : $('ln').value.trim()),
+$('ph').checked ? 'Product photos: I will send them next in this WhatsApp chat.' : 'Product link: ' + $('ln').value.trim(),
 'Category: ' + $('cat').value,
-'Order: ' + $('pkg').options[$('pkg').selectedIndex].text + (k === 'free' ? '' : ' × ' + Math.max(1, +$('qty').value || 1)),
 'Voiceover: ' + $('lg').value,
 'Call to action: ' + $('ct').value,
 $('nt').value.trim() && 'Notes: ' + $('nt').value.trim()].filter(Boolean).join('\n');
